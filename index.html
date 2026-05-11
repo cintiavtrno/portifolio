@@ -3,24 +3,31 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Cíntia Vitorino — Planta</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<title>Cíntia Vitorino</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Condensed:wght@300;400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-html,body{height:100%;background:#b5a99a;}
+
 :root{
-  --paper:#f2ead8;
-  --paper2:#e8dfc9;
-  --ink:#1a1714;
-  --red:#a82e1f;
-  --navy:#1c2e50;
-  --gold:#b8860b;
-  --green:#2d5a3d;
-  --grid:rgba(26,23,20,0.065);
-  --wall:4px solid #1a1714;
-  --bdr:1.5px solid #1a1714;
-  --bdr2:2px solid #1a1714;
+  /* Paleta Chris Ware — CMYK chapada, anos 40-50 */
+  --sky:#5b9ec9;
+  --sky-dark:#3a7fa8;
+  --cream:#f5f0e8;
+  --rose:#d4849a;
+  --rose-dark:#b8607a;
+  --yellow:#e8c84a;
+  --yellow-dark:#c9a820;
+  --red:#c8392b;
+  --ink:#1a1614;
+  --ink2:#2d2926;
+  --green:#4a8a6a;
+  --tan:#c4a882;
+  --border:2px solid #1a1614;
+  --border-thin:1px solid #1a1614;
+  --border-thick:3px solid #1a1614;
 }
+
+html{background:var(--sky);}
 body{
   font-family:'IBM Plex Mono',monospace;
   color:var(--ink);
@@ -28,746 +35,1020 @@ body{
   line-height:1.6;
 }
 
-/* ── GRID PAPER ── */
-.gp{
-  background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:18px 18px;
-}
-.gp2{
-  background-color:var(--paper2);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:18px 18px;
-}
-
-/* ── HATCH (wall fill) ── */
-.hatch{
-  background-color:var(--ink);
-  background-image:repeating-linear-gradient(
-    45deg,
-    transparent,transparent 3px,
-    rgba(242,234,216,0.25) 3px,rgba(242,234,216,0.25) 4px
-  );
-}
-
-/* ═══════════════════════════════
-   DRAWING WRAPPER
-═══════════════════════════════ */
-.drawing{
+/* ══════════════════════════════════════════
+   PAGE WRAPPER
+══════════════════════════════════════════ */
+.page{
   max-width:1100px;
-  margin:1.8rem auto;
-  border:3px solid var(--ink);
-  box-shadow:10px 10px 0 rgba(26,23,20,0.35);
+  margin:2rem auto;
+  background:var(--cream);
+  border:var(--border-thick);
+  box-shadow:8px 8px 0 var(--ink);
+}
+
+/* ══════════════════════════════════════════
+   HEADER — Chris Ware title block
+   Letras recortadas em blocos coloridos,
+   escala dramática, diagramático
+══════════════════════════════════════════ */
+.header{
+  background:var(--cream);
+  border-bottom:var(--border-thick);
+  display:grid;
+  grid-template-rows:auto auto;
+}
+
+/* Top strip: dateline técnica */
+.hdr-dateline{
+  background:var(--ink);
+  color:var(--cream);
+  display:flex;
+  justify-content:space-between;
+  padding:4px 12px;
+  font-size:6.5px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+}
+
+/* Nome em blocos coloridos — Ware title lettering */
+.hdr-name-row{
+  display:flex;
+  align-items:stretch;
+  border-bottom:var(--border);
+}
+
+.hdr-name-block{
+  padding:0.6rem 1rem 0.5rem;
   display:flex;
   flex-direction:column;
+  justify-content:flex-end;
+  flex:1;
 }
 
-/* ── TITLE BLOCK (architectural drawing header) ── */
-.title-block{
-  background:var(--ink);
-  color:var(--paper);
-  display:grid;
-  grid-template-columns:1fr auto;
-  border-bottom:3px solid var(--ink);
-}
-.tb-left{padding:0.7rem 1.2rem;}
-.tb-meta{
+.hdr-label{
+  font-family:'IBM Plex Mono',monospace;
   font-size:6.5px;
   text-transform:uppercase;
   letter-spacing:0.2em;
   opacity:0.45;
   margin-bottom:4px;
 }
-.tb-name{
-  font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:36px;
+
+/* Giant name — Ware-style compressed, chapado */
+.hdr-name{
+  font-family:'Oswald',sans-serif;
   font-weight:700;
+  font-size:clamp(52px,8vw,80px);
   text-transform:uppercase;
   letter-spacing:-0.02em;
-  line-height:1;
-  margin-bottom:4px;
+  line-height:0.88;
+  color:var(--ink);
 }
-.tb-sub{
-  font-size:8px;
-  opacity:0.55;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-}
-.tb-right{
-  border-left:1.5px solid rgba(242,234,216,0.2);
+
+/* Colored letter blocks inline — the Ware signature */
+.hdr-name .c-sky{color:var(--sky-dark);}
+.hdr-name .c-red{color:var(--red);}
+.hdr-name .c-rose{color:var(--rose-dark);}
+
+/* Right panel: stats in diagram boxes */
+.hdr-stats{
   display:grid;
-  grid-template-rows:repeat(3,1fr);
-  min-width:220px;
+  grid-template-columns:repeat(3,1fr);
+  border-left:var(--border);
 }
-.tb-cell{
-  border-bottom:1px solid rgba(242,234,216,0.15);
-  padding:0.4rem 0.8rem;
+.hdr-stat{
+  border-right:var(--border-thin);
+  padding:0.7rem 0.8rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hdr-stat:last-child{border-right:none;}
+.hdr-stat-n{
+  font-family:'Oswald',sans-serif;
+  font-size:32px;
+  font-weight:700;
+  line-height:1;
+  margin-bottom:3px;
+}
+.hdr-stat-l{
+  font-size:6px;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  opacity:0.55;
+  line-height:1.4;
+}
+
+/* Roles strip */
+.hdr-roles{
+  display:flex;
+  align-items:stretch;
+  border-bottom:var(--border);
+  background:var(--ink);
+  color:var(--cream);
+}
+.hdr-role-item{
+  flex:1;
+  padding:0.5rem 1rem;
+  border-right:1px solid rgba(245,240,232,0.15);
   display:flex;
   flex-direction:column;
   justify-content:center;
 }
-.tb-cell:last-child{border-bottom:none;}
-.tb-label{font-size:6px;text-transform:uppercase;letter-spacing:0.18em;opacity:0.4;margin-bottom:2px;}
-.tb-val{font-size:8.5px;letter-spacing:0.06em;}
+.hdr-role-item:last-child{border-right:none;}
+.hdr-role-num{
+  font-size:6px;
+  letter-spacing:0.2em;
+  opacity:0.35;
+  text-transform:uppercase;
+  margin-bottom:2px;
+}
+.hdr-role-name{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+.hdr-role-detail{
+  font-size:7.5px;
+  opacity:0.42;
+  margin-top:1px;
+  letter-spacing:0.06em;
+}
 
-/* ═══════════════════════════════
-   FLOOR PLAN — main grid
-═══════════════════════════════ */
-.floorplan{
+/* Chips strip */
+.hdr-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0;
+  border-bottom:var(--border);
+}
+.hchip{
+  padding:4px 10px;
+  font-size:7px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  border-right:var(--border-thin);
+  white-space:nowrap;
+}
+.hchip:last-child{border-right:none;}
+.hchip-sky{background:var(--sky);color:var(--ink);}
+.hchip-red{background:var(--red);color:var(--cream);}
+.hchip-yellow{background:var(--yellow);color:var(--ink);}
+.hchip-rose{background:var(--rose);color:var(--ink);}
+.hchip-ink{background:var(--ink);color:var(--cream);}
+.hchip-plain{background:var(--cream);color:var(--ink);}
+
+/* ══════════════════════════════════════════
+   FLOOR PLAN — grid layout preservado
+══════════════════════════════════════════ */
+.plan{
   display:grid;
-  /* col: photo | main | sidebar */
-  grid-template-columns:110px 1fr 170px;
-  /* row: hall | sobre/ateliê | jogos | pubs+conteudo | contato */
-  grid-template-rows:auto auto auto auto auto;
+  grid-template-columns:105px 1fr 182px;
   grid-template-areas:
     "photo  hall    hall"
-    "index  sobre   atelie"
+    "nav    sobre   frentes"
     "jogos  jogos   jogos"
     "pubs   pubs    conteudo"
     "footer footer  footer";
-  /* thick outer walls */
-  border-top:3px solid var(--ink);
 }
 
-/* ROOM: corners & shared borders */
-/* Each room has border-right and border-bottom as inner walls */
-.rm{position:relative;}
-
-/* room label (architectural style) */
-.rl{
-  position:absolute;
-  top:5px;left:6px;
-  font-size:6px;
-  text-transform:uppercase;
-  letter-spacing:0.18em;
-  opacity:0.38;
-  pointer-events:none;
-  z-index:2;
+/* ══ SECTION HEADERS — color-block Ware style ══ */
+.sec-hd{
+  display:flex;
+  align-items:stretch;
+  border-bottom:var(--border);
 }
-/* room number circle */
-.rn{
-  position:absolute;
-  top:5px;right:7px;
-  width:14px;height:14px;
-  border:1px solid var(--ink);
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:6px;
-  opacity:0.35;
-  pointer-events:none;
-  z-index:2;
+.sec-hd-num{
+  width:38px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Oswald',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  border-right:var(--border-thin);
+  color:var(--cream);
 }
-
-/* ── PHOTO ── */
-.rm-photo{
-  grid-area:photo;
-  border-right:var(--wall);
-  border-bottom:2px solid var(--ink);
-  overflow:hidden;
-  height:160px;
-}
-.rm-photo img{
-  width:110px;height:160px;
-  object-fit:cover;
-  object-position:center 12%;
-  display:block;
-  filter:sepia(10%) contrast(1.08) grayscale(8%);
-}
-
-/* ── HALL (name/chips) ── */
-.rm-hall{
-  grid-area:hall;
-  border-bottom:2px solid var(--ink);
-  padding:0.9rem 1.3rem;
+.sec-hd-body{
+  flex:1;
+  padding:0.4rem 0.9rem;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  height:160px;
 }
-.hall-role{
-  font-size:7px;text-transform:uppercase;letter-spacing:0.2em;
-  color:var(--red);margin-bottom:5px;
+.sec-t1{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  line-height:1;
+  margin-bottom:2px;
+  color:var(--cream);
+}
+.sec-t2{
+  font-size:7px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--cream);
+  opacity:0.5;
+}
+
+/* Color variants for section headers */
+.sec-sky{background:var(--sky);}
+.sec-sky .sec-hd-num{background:var(--sky-dark);}
+.sec-sky .sec-t1,.sec-sky .sec-t2{color:var(--ink);}
+.sec-sky .sec-hd-num{color:var(--ink);}
+
+.sec-red{background:var(--red);}
+.sec-red .sec-hd-num{background:#a02b1e;}
+
+.sec-rose{background:var(--rose);}
+.sec-rose .sec-hd-num{background:var(--rose-dark);}
+.sec-rose .sec-t1,.sec-rose .sec-t2{color:var(--ink);}
+.sec-rose .sec-hd-num{color:var(--ink);}
+
+.sec-yellow{background:var(--yellow);}
+.sec-yellow .sec-hd-num{background:var(--yellow-dark);}
+.sec-yellow .sec-t1,.sec-yellow .sec-t2{color:var(--ink);}
+.sec-yellow .sec-hd-num{color:var(--ink);}
+
+.sec-ink{background:var(--ink);}
+
+/* ══ PHOTO ══ */
+.rm-photo{
+  grid-area:photo;
+  border-right:var(--border-thick);
+  border-bottom:var(--border);
+  overflow:hidden;
+  height:160px;
+  background:var(--sky);
+}
+.rm-photo img{
+  width:100%;height:160px;
+  object-fit:cover;object-position:center 12%;
+  display:block;
+  filter:saturate(0.85) contrast(1.05);
+}
+.photo-placeholder{
+  width:100%;height:160px;
+  background:var(--sky);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:6px;
+}
+.photo-placeholder-box{
+  width:52px;height:52px;
+  border:var(--border);
+  background:var(--sky-dark);
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-placeholder-box span{
+  font-family:'Oswald',sans-serif;
+  font-size:16px;font-weight:700;
+  color:var(--cream);
+}
+.photo-placeholder-lbl{
+  font-size:6px;text-transform:uppercase;
+  letter-spacing:0.2em;color:var(--ink);opacity:0.5;
+}
+
+/* ══ HALL ══ */
+.rm-hall{
+  grid-area:hall;
+  border-bottom:var(--border);
+  background:var(--cream);
+  padding:1rem 1.4rem;
+  height:160px;
+  display:flex;flex-direction:column;justify-content:center;
 }
 .hall-tagline{
   font-family:'IBM Plex Sans Condensed',sans-serif;
   font-size:12.5px;
-  color:var(--ink);opacity:0.65;
-  font-style:italic;
+  color:var(--ink);
+  opacity:0.72;
+  line-height:1.45;
+  margin-bottom:0.7rem;
   max-width:560px;
-  margin-bottom:10px;
-  line-height:1.4;
 }
-.chips{display:flex;flex-wrap:wrap;gap:4px;}
+.orn-line{
+  display:flex;align-items:center;gap:0.5rem;
+  font-size:7.5px;opacity:0.35;
+  margin:0.3rem 0;
+  letter-spacing:0.05em;
+}
+.orn-line::before,.orn-line::after{
+  content:'';flex:1;height:1px;background:var(--ink);
+}
+.chips{display:flex;flex-wrap:wrap;gap:3px;}
 .chip{
-  border:1px solid var(--ink);
-  padding:2px 6px;font-size:7px;
+  border:var(--border-thin);
+  padding:2px 7px;font-size:6.5px;
   text-transform:uppercase;letter-spacing:0.1em;
+  background:var(--cream);
 }
-.chip-r{border-color:var(--red);color:var(--red);}
-.chip-n{border-color:var(--navy);color:var(--navy);}
-.chip-g{border-color:var(--green);color:var(--green);}
-.chip-gold{border-color:var(--gold);color:var(--gold);}
+.chip-sky{border-color:var(--sky-dark);color:var(--sky-dark);background:rgba(91,158,201,0.08);}
+.chip-red{border-color:var(--red);color:var(--red);}
+.chip-rose{border-color:var(--rose-dark);color:var(--rose-dark);}
+.chip-yellow{border-color:var(--yellow-dark);color:var(--yellow-dark);}
 
-/* ── INDEX (left sidebar mini) ── */
-.rm-index{
-  grid-area:index;
-  border-right:var(--wall);
-  border-bottom:2px solid var(--ink);
-  padding:0.7rem 0.7rem;
-  display:flex;
-  flex-direction:column;
-  gap:7px;
+/* ══ NAV ══ */
+.rm-nav{
+  grid-area:nav;
+  border-right:var(--border-thick);
+  border-bottom:var(--border);
+  background:var(--cream);
+  display:flex;flex-direction:column;
 }
-.idx-title{
-  font-size:6px;text-transform:uppercase;letter-spacing:0.18em;
-  color:var(--ink);opacity:0.4;border-bottom:1px solid rgba(26,23,20,0.15);
-  padding-bottom:4px;margin-bottom:2px;
-}
-.idx-item{
-  display:flex;align-items:center;gap:5px;
-  font-size:8px;opacity:0.55;
-  text-decoration:none;color:var(--ink);
-  transition:opacity 0.2s;
-}
-.idx-item:hover{opacity:1;}
-.idx-num{
-  width:14px;height:14px;
-  border:1px solid var(--ink);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:5.5px;flex-shrink:0;
-}
-.idx-stats{margin-top:auto;border-top:1px solid rgba(26,23,20,0.12);padding-top:6px;}
-.idx-stat{margin-bottom:4px;}
-.idx-stat-n{
+.nav-inner{padding:0.7rem 0.75rem;display:flex;flex-direction:column;flex:1;}
+.nav-head{
+  font-size:6px;text-transform:uppercase;letter-spacing:0.22em;
+  opacity:0.4;border-bottom:var(--border-thin);
+  padding-bottom:5px;margin-bottom:6px;
   font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:18px;font-weight:700;
-  line-height:1;color:var(--navy);
+  font-weight:700;
 }
-.idx-stat-l{font-size:6.5px;text-transform:uppercase;letter-spacing:0.1em;opacity:0.45;}
+.nav-item{
+  padding:3.5px 0;border-bottom:1px solid rgba(26,22,20,0.1);
+  display:flex;align-items:baseline;gap:5px;
+  text-decoration:none;color:var(--ink);
+  transition:opacity 0.15s;
+}
+.nav-item:last-of-type{border-bottom:none;}
+.nav-item:hover{opacity:0.5;}
+.nav-no{
+  font-family:'Oswald',sans-serif;
+  font-size:9px;font-weight:700;
+  color:var(--red);min-width:12px;
+}
+.nav-lbl{
+  font-size:7.5px;text-transform:uppercase;
+  letter-spacing:0.08em;opacity:0.6;
+}
+.nav-stats{
+  margin-top:auto;padding-top:7px;
+  border-top:var(--border-thin);
+  display:flex;flex-direction:column;gap:5px;
+}
+.ns-num{
+  font-family:'Oswald',sans-serif;
+  font-size:24px;font-weight:700;line-height:1;
+  letter-spacing:-0.02em;
+}
+.ns-lbl{font-size:6px;text-transform:uppercase;letter-spacing:0.15em;opacity:0.4;}
 
-/* ── SOBRE ── */
+/* ══ SOBRE ══ */
 .rm-sobre{
   grid-area:sobre;
-  border-right:2px solid var(--ink);
-  border-bottom:2px solid var(--ink);
-  padding:1rem 1.2rem;
-  padding-top:1.3rem;
+  border-right:var(--border);
+  border-bottom:var(--border);
+  background:var(--cream);
+  display:flex;flex-direction:column;
 }
-.rm-sobre p{font-size:10.5px;line-height:1.75;margin-bottom:0.7rem;color:var(--ink);}
-.rm-sobre p:last-child{margin-bottom:0;}
+.sobre-body{padding:1rem 1.2rem;flex:1;}
+.sobre-body p{
+  font-size:10px;line-height:1.85;
+  margin-bottom:0.6rem;opacity:0.75;
+}
+.sobre-body p:last-child{margin-bottom:0;}
 
-/* ── ATELIÊ (frentes) ── */
-.rm-atelie{
-  grid-area:atelie;
-  border-bottom:2px solid var(--ink);
+/* Pull quote — Ware: left color bar, big type */
+.pull{
+  margin:0.8rem 0;
+  padding:0.65rem 1rem;
+  border-left:4px solid var(--sky);
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:13px;font-weight:400;
+  line-height:1.5;opacity:0.75;
+}
+.pull-attr{
+  font-size:6.5px;text-transform:uppercase;
+  letter-spacing:0.16em;opacity:0.35;
+  margin-top:4px;display:block;
+}
+
+/* ══ FRENTES ══ */
+.rm-frentes{
+  grid-area:frentes;
+  border-bottom:var(--border);
+  background:var(--cream);
   display:flex;flex-direction:column;
 }
 .frente{
-  flex:1;border-bottom:var(--bdr);
-  padding:0.65rem 0.8rem;
+  flex:1;border-bottom:1px solid rgba(26,22,20,0.12);
+  padding:0.55rem 0.85rem;
+  display:flex;flex-direction:column;justify-content:center;
 }
 .frente:last-child{border-bottom:none;}
-.frente-area{
-  font-size:6.5px;text-transform:uppercase;letter-spacing:0.15em;
-  color:var(--red);margin-bottom:2px;
+.frente-era{
+  font-size:6px;text-transform:uppercase;
+  letter-spacing:0.18em;color:var(--red);
+  margin-bottom:1px;font-weight:700;
 }
 .frente-name{
   font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:13px;font-weight:700;text-transform:uppercase;line-height:1.1;
-  margin-bottom:1px;
+  font-size:13px;font-weight:700;
+  text-transform:uppercase;line-height:1.05;margin-bottom:2px;
 }
-.frente-sub{font-size:8.5px;opacity:0.52;font-style:italic;}
-
-/* ── JOGOS ── */
-.rm-jogos{
-  grid-area:jogos;
-  border-bottom:2px solid var(--ink);
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
+.frente-detail{
+  font-size:8px;opacity:0.45;line-height:1.4;
 }
 
-.jogo-card{
-  border-right:var(--bdr2);
+/* ══════════════════════════════════════════
+   JOGOS — 3 colunas, números-fantasma
+══════════════════════════════════════════ */
+.rm-jogos{grid-area:jogos;border-bottom:var(--border);}
+.jogos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+}
+.jogo-col{
+  border-right:var(--border);
   display:flex;flex-direction:column;
+  background:var(--cream);
 }
-.jogo-card:last-child{border-right:none;}
+.jogo-col:last-child{border-right:none;}
 
-.jogo-icon-wrap{
-  border-bottom:var(--bdr2);
-  padding:1.2rem;
-  display:flex;flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:0.6rem;
-  min-height:140px;
+.jogo-top{
+  padding:0.9rem 1rem 0.8rem;
+  border-bottom:var(--border);
+  position:relative;overflow:hidden;
+  min-height:100px;
+  display:flex;align-items:flex-end;
 }
-.jogo-icon-wrap svg{display:block;}
 
-.jogo-body{padding:0.8rem 0.9rem;flex:1;display:flex;flex-direction:column;}
-.jogo-num{font-size:6.5px;text-transform:uppercase;letter-spacing:0.2em;opacity:0.32;margin-bottom:3px;}
+/* Cor de fundo alternada por jogo — Ware usa cores diferentes por painel */
+.jogo-col:nth-child(1) .jogo-top{background:var(--sky);}
+.jogo-col:nth-child(2) .jogo-top{background:var(--yellow);}
+.jogo-col:nth-child(3) .jogo-top{background:var(--rose);}
+
+.jogo-ghost-num{
+  font-family:'Oswald',sans-serif;
+  font-size:100px;font-weight:700;
+  line-height:0.85;
+  color:var(--ink);opacity:0.08;
+  position:absolute;right:-6px;bottom:-14px;
+  letter-spacing:-0.06em;
+  pointer-events:none;user-select:none;
+}
+.jogo-icon-area{position:relative;z-index:1;}
+
+.jogo-bottom{
+  padding:0.85rem 1rem;
+  flex:1;display:flex;flex-direction:column;
+}
+.jogo-kicker{
+  font-size:6.5px;text-transform:uppercase;
+  letter-spacing:0.2em;margin-bottom:3px;
+  font-weight:700;
+}
+.jogo-col:nth-child(1) .jogo-kicker{color:var(--sky-dark);}
+.jogo-col:nth-child(2) .jogo-kicker{color:var(--yellow-dark);}
+.jogo-col:nth-child(3) .jogo-kicker{color:var(--rose-dark);}
+
 .jogo-title{
-  font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:15px;font-weight:700;text-transform:uppercase;
-  line-height:1.05;margin-bottom:5px;
+  font-family:'Oswald',sans-serif;
+  font-size:18px;font-weight:700;
+  text-transform:uppercase;line-height:1;
+  margin-bottom:6px;letter-spacing:0.01em;
 }
-.jogo-desc{font-size:9px;line-height:1.65;opacity:0.62;margin-bottom:8px;flex:1;}
+.jogo-desc{
+  font-size:9px;line-height:1.75;opacity:0.58;
+  margin-bottom:8px;flex:1;
+}
 .jogo-tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;}
 .jt{
-  font-size:6.5px;text-transform:uppercase;letter-spacing:0.1em;
-  border:1px solid;padding:1px 5px;
+  font-size:6px;text-transform:uppercase;
+  letter-spacing:0.12em;border:1px solid;
+  padding:1px 5px;
 }
-.jt-n{border-color:var(--navy);color:var(--navy);}
+.jt-n{border-color:var(--sky-dark);color:var(--sky-dark);}
 .jt-r{border-color:var(--red);color:var(--red);}
 .jt-g{border-color:var(--green);color:var(--green);}
 
 .jogo-btn{
-  display:block;text-align:center;
-  background:var(--ink);color:var(--paper);
-  padding:6px 8px;font-size:7.5px;
-  text-transform:uppercase;letter-spacing:0.15em;
-  text-decoration:none;
-  transition:background 0.2s;
+  display:block;
+  text-align:center;padding:7px;
+  font-size:7px;text-transform:uppercase;
+  letter-spacing:0.2em;text-decoration:none;
   margin-top:auto;
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-weight:700;transition:all 0.2s;
+  border:var(--border-thin);
 }
-.jogo-btn:hover{background:var(--navy);}
+.jogo-col:nth-child(1) .jogo-btn{background:var(--sky);color:var(--ink);}
+.jogo-col:nth-child(1) .jogo-btn:hover{background:var(--sky-dark);}
+.jogo-col:nth-child(2) .jogo-btn{background:var(--yellow);color:var(--ink);}
+.jogo-col:nth-child(2) .jogo-btn:hover{background:var(--yellow-dark);}
+.jogo-col:nth-child(3) .jogo-btn{background:var(--rose);color:var(--ink);}
+.jogo-col:nth-child(3) .jogo-btn:hover{background:var(--rose-dark);}
 
-/* ── PUBLICAÇÕES ── */
+/* ══════════════════════════════════════════
+   PUBLICAÇÕES — ledger table
+══════════════════════════════════════════ */
 .rm-pubs{
   grid-area:pubs;
-  border-right:2px solid var(--ink);
-  border-bottom:2px solid var(--ink);
-  padding-top:1.3rem;
+  border-right:var(--border);
+  border-bottom:var(--border);
+  background:var(--cream);
+  display:flex;flex-direction:column;
 }
 .pub-row{
   display:grid;
-  grid-template-columns:48px 1fr 80px;
-  border-bottom:1px solid rgba(26,23,20,0.12);
+  grid-template-columns:56px 1fr 72px;
+  border-bottom:1px solid rgba(26,22,20,0.12);
   align-items:stretch;
 }
 .pub-row:last-child{border-bottom:none;}
 .pub-yr{
-  background:var(--navy);color:var(--paper);
   display:flex;align-items:center;justify-content:center;
-  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-family:'Oswald',sans-serif;
   font-size:13px;font-weight:700;
-  border-right:var(--bdr2);
-  padding:0.5rem 0.2rem;text-align:center;letter-spacing:-0.02em;
-  line-height:1.2;
+  border-right:var(--border);
+  padding:0.5rem 0.25rem;
+  line-height:1.2;text-align:center;
+  color:var(--cream);
 }
-.pub-body{padding:0.7rem 1rem;display:flex;flex-direction:column;gap:3px;justify-content:center;}
+/* Alternating year column colors */
+.pub-row:nth-child(2) .pub-yr{background:var(--sky-dark);}
+.pub-row:nth-child(3) .pub-yr{background:var(--red);}
+.pub-row:nth-child(4) .pub-yr{background:var(--green);}
+.pub-row:nth-child(5) .pub-yr{background:var(--rose-dark);}
+
+.pub-body{
+  padding:0.65rem 1rem;
+  display:flex;flex-direction:column;gap:3px;justify-content:center;
+}
 .pub-t{
   font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:11px;font-weight:700;line-height:1.3;
-  text-transform:uppercase;color:var(--ink);
+  font-size:11px;font-weight:700;
+  text-transform:uppercase;line-height:1.25;letter-spacing:0.02em;
 }
-.pub-m{font-size:8px;opacity:0.42;font-style:italic;}
+.pub-m{font-size:8px;opacity:0.42;line-height:1.4;}
 .pub-act{
-  border-left:var(--bdr2);
-  padding:0.5rem;display:flex;align-items:center;justify-content:center;
+  border-left:var(--border);padding:0.5rem;
+  display:flex;align-items:center;justify-content:center;
 }
 .pub-link{
-  text-decoration:none;font-size:7.5px;text-transform:uppercase;
-  letter-spacing:0.1em;color:var(--navy);
-  border:1.5px solid var(--navy);padding:3px 6px;
-  display:block;text-align:center;line-height:1.4;
-  transition:all 0.2s;
+  text-decoration:none;font-size:7px;
+  text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--ink);border:var(--border-thin);
+  padding:3px 6px;display:block;text-align:center;
+  line-height:1.4;transition:all 0.2s;
+  font-family:'IBM Plex Mono',monospace;
 }
-.pub-link:hover{background:var(--navy);color:var(--paper);}
+.pub-link:hover{background:var(--ink);color:var(--cream);}
 
-/* ── CONTEÚDO ── */
+/* ══════════════════════════════════════════
+   CONTEÚDO — advertisement panel
+══════════════════════════════════════════ */
 .rm-conteudo{
   grid-area:conteudo;
-  border-bottom:2px solid var(--ink);
+  border-bottom:var(--border);
+  background:var(--cream);
   display:flex;flex-direction:column;
-  padding-top:1.3rem;
 }
-.cnt-body{padding:0 0.9rem 1rem;flex:1;}
-.cnt-body p{font-size:10px;line-height:1.7;margin-bottom:0.6rem;color:var(--ink);}
-.cnt-body p:last-child{margin-bottom:0;}
+.cnt-inner{
+  flex:1;padding:1rem 0.95rem;
+  display:flex;flex-direction:column;gap:0.5rem;
+}
+
+/* Brand block com cor — Victorian ad headline chapada */
+.cnt-brand{
+  background:var(--sky);
+  border:var(--border-thin);
+  padding:0.5rem 0.7rem;
+  text-align:center;
+  margin-bottom:0.2rem;
+}
+.cnt-brand-handle{
+  font-family:'Oswald',sans-serif;
+  font-weight:700;font-size:20px;
+  text-transform:uppercase;line-height:1;
+  color:var(--ink);
+}
+.cnt-brand-sub{
+  font-size:7px;opacity:0.6;
+  margin-top:2px;letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+
+.cnt-desc{font-size:9px;line-height:1.7;opacity:0.65;}
+
+.cnt-parceiros{
+  border-top:var(--border-thin);
+  border-bottom:var(--border-thin);
+  padding:0.4rem 0;
+  display:flex;flex-direction:column;gap:3px;
+}
+.cnt-parceiro{font-size:7.5px;line-height:1.5;}
+.cnt-parceiro strong{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:8.5px;font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+.cnt-parceiro:nth-child(1) strong{color:var(--sky-dark);}
+.cnt-parceiro:nth-child(2) strong{color:var(--red);}
+.cnt-parceiro:nth-child(3) strong{color:var(--green);}
+
 .cnt-stats{
-  border-top:var(--bdr2);
   display:grid;grid-template-columns:1fr 1fr;
+  border:var(--border-thin);
+  margin-top:auto;
 }
 .cnt-stat{
-  padding:0.6rem 0.9rem;border-right:var(--bdr);border-bottom:var(--bdr);
+  padding:0.5rem 0.65rem;
+  border-right:var(--border-thin);border-bottom:var(--border-thin);
 }
 .cnt-stat:nth-child(2){border-right:none;}
 .cnt-stat:nth-child(3){border-bottom:none;}
 .cnt-stat:nth-child(4){border-right:none;border-bottom:none;}
 .cnt-n{
-  font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:22px;font-weight:700;line-height:1;
-  color:var(--red);margin-bottom:2px;
+  font-family:'Oswald',sans-serif;
+  font-size:20px;font-weight:700;
+  line-height:1;color:var(--red);margin-bottom:1px;
 }
-.cnt-l{font-size:6.5px;text-transform:uppercase;letter-spacing:0.1em;opacity:0.45;}
-.cnt-link{
-  display:block;margin:0 0.9rem 0.9rem;
-  padding:6px 8px;text-align:center;
-  text-decoration:none;font-size:7.5px;
-  text-transform:uppercase;letter-spacing:0.12em;
-  border:1.5px solid var(--ink);
-  color:var(--ink);transition:all 0.2s;
-}
-.cnt-link:hover{background:var(--ink);color:var(--paper);}
+.cnt-l{font-size:6px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.42;}
 
-/* ── FOOTER / CONTACT ── */
+.cnt-cta{
+  display:block;margin:0 0.95rem 0.8rem;
+  text-align:center;padding:7px;
+  font-size:7px;text-transform:uppercase;
+  letter-spacing:0.18em;text-decoration:none;
+  color:var(--cream);background:var(--ink);
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-weight:700;transition:all 0.2s;
+  border:var(--border-thin);
+}
+.cnt-cta:hover{background:var(--sky-dark);}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
 .rm-footer{
   grid-area:footer;
   background:var(--ink);
-  color:var(--paper);
+  color:var(--cream);
+}
+.ft-top{
   display:grid;
-  grid-template-columns:1fr repeat(4,auto);
+  grid-template-columns:1fr auto auto auto auto;
 }
-.ft-main{padding:0.9rem 1.3rem;}
-.ft-label{font-size:6px;text-transform:uppercase;letter-spacing:0.2em;opacity:0.4;margin-bottom:4px;}
+.ft-main{
+  padding:1rem 1.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.ft-label{
+  font-size:6.5px;text-transform:uppercase;
+  letter-spacing:0.2em;opacity:0.35;margin-bottom:4px;
+}
 .ft-title{
-  font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:20px;font-weight:700;text-transform:uppercase;margin-bottom:3px;
+  font-family:'Oswald',sans-serif;
+  font-size:24px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-0.01em;
+  line-height:1;margin-bottom:3px;
 }
-.ft-sub{font-size:7.5px;opacity:0.35;font-style:italic;}
+.ft-sub{font-size:8px;opacity:0.35;letter-spacing:0.06em;}
 .ft-link{
-  border-left:1px solid rgba(242,234,216,0.15);
-  padding:0.9rem 1rem;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-decoration:none;color:var(--paper);opacity:0.5;
-  font-size:7px;text-transform:uppercase;letter-spacing:0.1em;
-  transition:opacity 0.2s;gap:4px;
-  text-align:center;
+  border-left:1px solid rgba(245,240,232,0.1);
+  padding:0.9rem 1.1rem;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-decoration:none;color:var(--cream);
+  opacity:0.45;font-size:6.5px;
+  text-transform:uppercase;letter-spacing:0.14em;
+  gap:5px;text-align:center;transition:opacity 0.2s;
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-weight:700;white-space:nowrap;
 }
 .ft-link:hover{opacity:1;}
-.ft-link span{font-size:14px;opacity:0.7;}
-
-/* ── SECTION LABELS (on walls) ── */
-.wall-label{
-  background:var(--ink);color:var(--paper);
-  font-size:7px;text-transform:uppercase;letter-spacing:0.18em;
-  padding:3px 10px 3px 8px;
-  display:inline-flex;align-items:center;gap:6px;
-  margin-bottom:0;
-}
-.wl-row{
-  border-bottom:var(--bdr2);
-  display:flex;align-items:stretch;
-}
-.wl-num{
-  background:var(--ink);color:var(--paper);
-  width:28px;display:flex;align-items:center;justify-content:center;
-  font-size:7px;letter-spacing:0.05em;
-  border-right:var(--bdr2);flex-shrink:0;
-}
-.wl-title{
-  font-family:'IBM Plex Sans Condensed',sans-serif;
-  font-size:16px;font-weight:700;text-transform:uppercase;
-  padding:0.4rem 0.9rem;
-  letter-spacing:0.04em;
-}
-.wl-note{
-  margin-left:auto;padding:0.4rem 0.9rem;
-  font-size:8px;opacity:0.38;font-style:italic;
-  align-self:center;border-left:var(--bdr);
-}
-/* Section label rows span full width within their area */
-.rm-sobre .wl-row,
-.rm-atelie .wl-row,
-.rm-pubs .wl-row,
-.rm-conteudo .wl-row{
-  position:absolute;top:0;left:0;right:0;
-  z-index:1;
-}
-.rm-sobre,.rm-atelie,.rm-pubs,.rm-conteudo{position:relative;}
-.rm-sobre .wl-row + *,
-.rm-atelie .wl-row + *,
-.rm-pubs .wl-row + *,
-.rm-conteudo .wl-row + *{margin-top:28px;}
-
-/* jogos section label spans full width */
-.rm-jogos-header{
-  grid-column:1/-1;
-  border-bottom:var(--bdr2);
+.ft-link-icon{font-size:14px;opacity:0.5;}
+.ft-colophon{
+  border-top:1px solid rgba(245,240,232,0.08);
+  padding:0.35rem 1.5rem;
+  display:flex;justify-content:space-between;
+  font-size:6px;letter-spacing:0.18em;text-transform:uppercase;
+  opacity:0.2;font-family:'IBM Plex Mono',monospace;
 }
 
-/* RESPONSIVE */
-@media(max-width:780px){
-  .drawing{margin:0;box-shadow:none;border-width:2px;}
-  .floorplan{
+/* ══ RESPONSIVE ══ */
+@media(max-width:800px){
+  .page{margin:0;box-shadow:none;}
+  .plan{
     grid-template-columns:1fr;
-    grid-template-areas:
-      "photo" "hall" "index"
-      "sobre" "atelie"
-      "jogos"
-      "pubs" "conteudo"
-      "footer";
-    grid-template-rows:auto;
+    grid-template-areas:"photo" "hall" "nav" "sobre" "frentes" "jogos" "pubs" "conteudo" "footer";
   }
-  .rm-photo{height:auto;width:100%;border-right:none;border-bottom:var(--wall);}
-  .rm-photo img{width:100%;height:180px;}
+  .rm-photo{height:auto;border-right:none;border-bottom:var(--border-thick);}
+  .rm-photo img,.photo-placeholder{height:200px;}
   .rm-hall{height:auto;}
-  .rm-index{border-right:none;border-bottom:var(--wall);flex-direction:row;flex-wrap:wrap;gap:1rem;}
-  .rm-index .idx-stats{margin-top:0;border-top:none;padding-top:0;display:flex;gap:1rem;}
-  .rm-sobre{border-right:none;border-bottom:var(--wall);}
-  .rm-atelie{border-bottom:var(--wall);}
-  .rm-jogos{grid-template-columns:1fr;}
-  .jogo-card{border-right:none;border-bottom:var(--bdr2);}
-  .rm-pubs{border-right:none;border-bottom:var(--wall);}
-  .rm-conteudo{border-bottom:var(--wall);}
-  .pub-row{grid-template-columns:40px 1fr;}
-  .pub-act{display:none;}
-  .rm-footer{grid-template-columns:1fr 1fr;}
-  .ft-link{border-bottom:1px solid rgba(242,234,216,0.15);}
+  .rm-nav{border-right:none;border-bottom:var(--border-thick);}
+  .rm-sobre,.rm-frentes{border-right:none;}
+  .jogos-grid{grid-template-columns:1fr;}
+  .jogo-col{border-right:none;border-bottom:var(--border);}
+  .rm-pubs{border-right:none;}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .ft-link{border-bottom:1px solid rgba(245,240,232,0.08);}
+  .hdr-stats{grid-template-columns:1fr;}
+  .hdr-name-row{flex-direction:column;}
 }
 </style>
 </head>
 <body>
+<div class="page">
 
-<div class="drawing">
+<!-- ══════════════════ HEADER ══════════════════ -->
+<div class="header">
 
-<!-- TITLE BLOCK -->
-<div class="title-block">
-  <div class="tb-left">
-    <div class="tb-meta">planta de portfólio · desenho nº cv-2026-01</div>
-    <div class="tb-name">Cíntia Vitorino</div>
-    <div class="tb-sub">pesquisadora · comunicadora · divulgadora científica · Salvador, Bahia</div>
+  <div class="hdr-dateline">
+    <span>Portfólio · Desenho nº CV-2026-01 · Escala 1:Trabalho</span>
+    <span>Salvador · Bahia · Brasil</span>
   </div>
-  <div class="tb-right gp2" style="background-color:#1a1714;background-image:none;">
-    <div class="tb-cell">
-      <div class="tb-label">escala</div>
-      <div class="tb-val">1 : trabalho</div>
+
+  <div class="hdr-name-row">
+    <div class="hdr-name-block">
+      <div class="hdr-label">pesquisadora · comunicadora · divulgadora científica</div>
+      <div class="hdr-name">
+        <span class="c-sky">Cíntia</span> <span class="c-red">Vitorino</span>
+      </div>
     </div>
-    <div class="tb-cell">
-      <div class="tb-label">data</div>
-      <div class="tb-val">2026 · Salvador, BA</div>
-    </div>
-    <div class="tb-cell">
-      <div class="tb-label">contato</div>
-      <div class="tb-val" style="font-size:7.5px;">cintiavtrnssa@gmail.com</div>
+    <div class="hdr-stats">
+      <div class="hdr-stat" style="background:var(--sky);">
+        <div class="hdr-stat-n" style="color:var(--ink);">3</div>
+        <div class="hdr-stat-l">jogos<br>autorais</div>
+      </div>
+      <div class="hdr-stat" style="background:var(--red);">
+        <div class="hdr-stat-n" style="color:var(--cream);">4</div>
+        <div class="hdr-stat-l" style="color:var(--cream);">publi-<br>cações</div>
+      </div>
+      <div class="hdr-stat" style="background:var(--yellow);">
+        <div class="hdr-stat-n" style="font-size:20px;color:var(--ink);">14,8M</div>
+        <div class="hdr-stat-l">views<br>@pretaletrada</div>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- FLOOR PLAN -->
-<div class="floorplan">
+  <div class="hdr-roles">
+    <div class="hdr-role-item">
+      <div class="hdr-role-num">01</div>
+      <div class="hdr-role-name">Pesquisadora</div>
+      <div class="hdr-role-detail">Lab404 · UFBA · CNPq</div>
+    </div>
+    <div class="hdr-role-item">
+      <div class="hdr-role-num">02</div>
+      <div class="hdr-role-name">Divulgadora Científica</div>
+      <div class="hdr-role-detail">Planetário UFBA · EduCiências</div>
+    </div>
+    <div class="hdr-role-item">
+      <div class="hdr-role-num">03</div>
+      <div class="hdr-role-name">Roteirista</div>
+      <div class="hdr-role-detail">Preta Letrada · @pretaletrada</div>
+    </div>
+    <div class="hdr-role-item">
+      <div class="hdr-role-num">04</div>
+      <div class="hdr-role-name">Design de Jogos</div>
+      <div class="hdr-role-detail">3 jogos autorais em IA e ética</div>
+    </div>
+  </div>
 
-  <!-- PHOTO -->
+  <div class="hdr-chips">
+    <span class="hchip hchip-sky">Lab404 · UFBA</span>
+    <span class="hchip hchip-ink">CNPq · IC · Pesquisa em curso</span>
+    <span class="hchip hchip-red">Governança de IA</span>
+    <span class="hchip hchip-plain">Planetário da UFBA</span>
+    <span class="hchip hchip-yellow">@pretaletrada · 506k</span>
+    <span class="hchip hchip-rose">Spotify · Audible · 30eBR</span>
+    <span class="hchip hchip-plain">EduCiências · FAPEX · 1040h</span>
+  </div>
+
+</div><!-- /header -->
+
+<!-- ══════════════════ FLOOR PLAN ══════════════════ -->
+<div class="plan">
+
+  <!-- FOTO -->
   <div class="rm-photo">
-    <img src="data:image/jpeg;base64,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" alt="Cíntia Vitorino"/>
+    <div class="photo-placeholder">
+      <div class="photo-placeholder-box"><span>CV</span></div>
+      <div class="photo-placeholder-lbl">fotografia</div>
+    </div>
   </div>
 
   <!-- HALL -->
-  <div class="rm-hall gp">
-    <div class="hall-role">Ciência e Tecnologia (UFBA) · Automação Industrial (IFBA)</div>
-    <div class="hall-tagline">Pesquisa que serve para algo. Conteúdo com rigor de fontes. Ciência que chega nas escolas públicas da Bahia.</div>
+  <div class="rm-hall">
+    <div class="hall-tagline">
+      Graduanda em Ciência e Tecnologia (UFBA) e Técnica em Automação Industrial (IFBA). Pesquisadora, roteirista e comunicadora científica — transita entre o rigor acadêmico e a linguagem da cultura popular.
+    </div>
+    <div class="orn-line">cintiavtrnssa@gmail.com · (71) 99250-5183</div>
     <div class="chips">
-      <span class="chip chip-r">Lab404 · UFBA</span>
-      <span class="chip chip-n">Governança de IA · CNPq</span>
-      <span class="chip chip-g">Planetário da UFBA</span>
-      <span class="chip">Preta Letrada</span>
-      <span class="chip chip-r">3 Jogos Autorais</span>
-      <span class="chip chip-n">4 Publicações</span>
-      <span class="chip chip-gold">14,8M views</span>
+      <span class="chip chip-sky">Lab404 · UFBA</span>
+      <span class="chip chip-red">CNPq · IC</span>
+      <span class="chip chip-red">Pesquisa em curso</span>
+      <span class="chip">Planetário da UFBA</span>
+      <span class="chip chip-yellow">Preta Letrada</span>
+      <span class="chip">EduCiências · FAPEX · 1040h</span>
     </div>
   </div>
 
-  <!-- INDEX -->
-  <div class="rm-index gp2">
-    <div>
-      <div class="idx-title">índice</div>
-      <div class="idx-item"><div class="idx-num">01</div> Sobre</div>
-      <div class="idx-item"><div class="idx-num">02</div> Jogos</div>
-      <div class="idx-item"><div class="idx-num">03</div> Publicações</div>
-      <div class="idx-item"><div class="idx-num">04</div> Conteúdo</div>
-    </div>
-    <div class="idx-stats">
-      <div class="idx-stat">
-        <div class="idx-stat-n" style="color:var(--red);">4</div>
-        <div class="idx-stat-l">publicações</div>
-      </div>
-      <div class="idx-stat">
-        <div class="idx-stat-n">3</div>
-        <div class="idx-stat-l">jogos</div>
-      </div>
-      <div class="idx-stat">
-        <div class="idx-stat-n" style="font-size:13px;color:var(--green);">CNPq</div>
-        <div class="idx-stat-l">bolsa ativa</div>
+  <!-- NAV -->
+  <div class="rm-nav">
+    <div class="nav-inner">
+      <div class="nav-head">Índice</div>
+      <a class="nav-item" href="#sobre"><span class="nav-no">1</span><span class="nav-lbl">Sobre</span></a>
+      <a class="nav-item" href="#jogos"><span class="nav-no">2</span><span class="nav-lbl">Jogos</span></a>
+      <a class="nav-item" href="#pubs"><span class="nav-no">3</span><span class="nav-lbl">Publicações</span></a>
+      <a class="nav-item" href="#conteudo"><span class="nav-no">4</span><span class="nav-lbl">Conteúdo</span></a>
+      <div class="nav-stats">
+        <div><div class="ns-num" style="color:var(--red);">4</div><div class="ns-lbl">publicações</div></div>
+        <div><div class="ns-num" style="color:var(--sky-dark);">3</div><div class="ns-lbl">jogos autorais</div></div>
       </div>
     </div>
   </div>
 
   <!-- SOBRE -->
-  <div class="rm-sobre gp">
-    <div class="wl-row">
-      <div class="wl-num">01</div>
-      <div class="wl-title">Sobre</div>
-      <div class="wl-note">Salvador, Bahia · UFBA · IFBA</div>
+  <div class="rm-sobre" id="sobre">
+    <div class="sec-hd sec-sky">
+      <div class="sec-hd-num">1</div>
+      <div class="sec-hd-body">
+        <div class="sec-t1">Sobre</div>
+        <div class="sec-t2">perfil · trajetória · frentes de atuação</div>
+      </div>
     </div>
-    <p>Graduanda em Ciência e Tecnologia (UFBA) e Técnica em Automação Industrial (IFBA). Pesquisadora no Lab404 (Facom/UFBA) em projeto CNPq sobre governança de dados urbanos, soberania digital e IA, coordenado pelo Prof. Dr. André Lemos. Bolsista do projeto EduCiências (UFBA/FAPEX), 1040h em divulgação científica em escolas públicas da Bahia.</p>
-    <p>De 2021 a 2024, bolsista IC CNPq na Rede de Pesquisa Comunidades Virtuais (UFBA/UNEB/IF Baiano/UFAL), investigando games como ambientes de aprendizagem. Em 2023, vice-coordenadora do curso de extensão Plataformização da Vida (UFBA), 60 participantes, 60 horas.</p>
-    <p>Pesquisadora e roteirista para Preta Letrada (@pretaletrada). Apresentadora e estagiária no Planetário da UFBA. Jovem Embaixadora EcoWomen 2021.</p>
+    <div class="sobre-body">
+      <p>Graduanda em Ciência e Tecnologia na UFBA e Técnica em Automação Industrial pelo IFBA. Pesquisadora no Lab404 (UFBA) e bolsista CNPq com investigação em andamento sobre governança de IA e desinformação.</p>
+      <div class="pull">
+        "Transita entre o rigor acadêmico e a linguagem da cultura popular — produzindo ciência que chega onde precisa chegar."
+        <span class="pull-attr">— perfil de atuação</span>
+      </div>
+      <p>Monitora de astronomia no Planetário da UFBA e colaboradora do projeto EduCiências (FAPEX), com mais de 1.040 horas de formação. Roteirista para @pretaletrada (Spotify, Audible, 30eBR).</p>
+    </div>
   </div>
 
-  <!-- ATELIÊ -->
-  <div class="rm-atelie gp2">
-    <div class="wl-row" style="position:static;">
-      <div class="wl-num" style="width:24px;font-size:6px;">·</div>
-      <div class="wl-title" style="font-size:13px;">Frentes</div>
+  <!-- FRENTES -->
+  <div class="rm-frentes">
+    <div class="sec-hd sec-red">
+      <div class="sec-hd-num">·</div>
+      <div class="sec-hd-body">
+        <div class="sec-t1">Frentes</div>
+        <div class="sec-t2">vínculos · áreas</div>
+      </div>
     </div>
     <div class="frente">
-      <div class="frente-area">academia · cnpq</div>
+      <div class="frente-era">2023 – presente</div>
       <div class="frente-name">Lab404 · UFBA</div>
-      <div class="frente-sub">Governança de IA · coord. André Lemos · 2025–atual</div>
+      <div class="frente-detail">Pesquisa em desinformação e plataformas digitais</div>
     </div>
     <div class="frente">
-      <div class="frente-area">divulgação científica</div>
-      <div class="frente-name">Planetário da UFBA</div>
-      <div class="frente-sub">apresentadora e operadora · 2024–atual</div>
+      <div class="frente-era">2024 – presente</div>
+      <div class="frente-name">CNPq · IC</div>
+      <div class="frente-detail">Governança de IA — bolsa de iniciação científica</div>
     </div>
     <div class="frente">
-      <div class="frente-area">pesquisa de conteúdo</div>
+      <div class="frente-era">2022 – presente</div>
+      <div class="frente-name">Planetário UFBA</div>
+      <div class="frente-detail">Monitoria de astronomia e divulgação científica</div>
+    </div>
+    <div class="frente">
+      <div class="frente-era">2023 – presente</div>
       <div class="frente-name">Preta Letrada</div>
-      <div class="frente-sub">Spotify · Audible · 30eBR · 2024–atual</div>
-    </div>
-    <div class="frente">
-      <div class="frente-area">ic cnpq · 2021–2024</div>
-      <div class="frente-name">Comunidades Virtuais</div>
-      <div class="frente-sub">UFBA · UNEB · IF Baiano · UFAL</div>
-    </div>
-    <div class="frente">
-      <div class="frente-area">divulgação · fapex</div>
-      <div class="frente-name">EduCiências · 1040h</div>
-      <div class="frente-sub">escolas públicas da Bahia · 2024–2025</div>
+      <div class="frente-detail">Pesquisa e roteiro — @pretaletrada (506k)</div>
     </div>
   </div>
 
   <!-- JOGOS -->
-  <div class="rm-jogos gp" style="grid-area:jogos;">
-    <!-- header spanning all 3 cols -->
-    <div class="rm-jogos-header wl-row" style="grid-column:1/-1;">
-      <div class="wl-num">02</div>
-      <div class="wl-title">Jogos Educacionais Autorais</div>
-      <div class="wl-note">IA · vigilância urbana · dilemas éticos</div>
-    </div>
-
-    <!-- Jogo 1 -->
-    <div class="jogo-card">
-      <div class="jogo-icon-wrap gp2">
-        <!-- ICON: building with 5 rooms (IA e Agora) -->
-        <svg width="90" height="100" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- building outline -->
-          <rect x="8" y="28" width="74" height="62" stroke="#1a1714" stroke-width="1.5" fill="none"/>
-          <!-- roof -->
-          <polyline points="4,28 45,6 86,28" stroke="#1a1714" stroke-width="1.5" fill="none"/>
-          <!-- floors -->
-          <line x1="8" y1="49" x2="82" y2="49" stroke="#1a1714" stroke-width="1" stroke-dasharray="3,2"/>
-          <line x1="8" y1="70" x2="82" y2="70" stroke="#1a1714" stroke-width="1" stroke-dasharray="3,2"/>
-          <!-- vertical walls -->
-          <line x1="45" y1="28" x2="45" y2="90" stroke="#1a1714" stroke-width="1" stroke-dasharray="3,2"/>
-          <line x1="27" y1="49" x2="27" y2="90" stroke="#1a1714" stroke-width="1" stroke-dasharray="3,2"/>
-          <line x1="63" y1="49" x2="63" y2="90" stroke="#1a1714" stroke-width="1" stroke-dasharray="3,2"/>
-          <!-- room labels -->
-          <text x="11" y="44" font-size="7" font-family="IBM Plex Mono" fill="#1a1714" opacity="0.5">sala 1</text>
-          <text x="48" y="44" font-size="7" font-family="IBM Plex Mono" fill="#1a1714" opacity="0.5">sala 2</text>
-          <text x="11" y="62" font-size="7" font-family="IBM Plex Mono" fill="#1a1714" opacity="0.5">sala 3</text>
-          <text x="34" y="62" font-size="7" font-family="IBM Plex Mono" fill="#1a1714" opacity="0.5">sala 4</text>
-          <text x="66" y="62" font-size="7" font-family="IBM Plex Mono" fill="#1a1714" opacity="0.5">sala 5</text>
-          <!-- door symbols -->
-          <path d="M40,90 Q40,80 50,80" stroke="#1a1714" stroke-width="1" fill="none"/>
-          <line x1="40" y1="90" x2="50" y2="90" stroke="#1a1714" stroke-width="1.2"/>
-        </svg>
-      </div>
-      <div class="jogo-body">
-        <div class="jogo-num">jogo 01 · 2025–2026</div>
-        <div class="jogo-title">IA, E Agora?</div>
-        <p class="jogo-desc">Edifício interativo com 5 salas temáticas sobre IA e produção científica. Casos de uso problemático: alucinação, correlação vs. causalidade, falsificabilidade, viés, autorrevisão. Guia filosófico de 17p — Popper, Searle, Haraway, Deleuze.</p>
-        <div class="jogo-tags"><span class="jt jt-n">metodologia científica</span><span class="jt jt-n">IA</span></div>
-        <a href="https://cintiavtrno.github.io/eagoraIA/" target="_blank" class="jogo-btn">↗ jogar agora</a>
+  <div class="rm-jogos" id="jogos">
+    <div class="sec-hd sec-ink">
+      <div class="sec-hd-num" style="background:rgba(255,255,255,0.06);">2</div>
+      <div class="sec-hd-body">
+        <div class="sec-t1">Jogos Autorais</div>
+        <div class="sec-t2">games de divulgação científica · metodologia crítica · direitos digitais</div>
       </div>
     </div>
+    <div class="jogos-grid">
 
-    <!-- Jogo 2 -->
-    <div class="jogo-card">
-      <div class="jogo-icon-wrap gp2">
-        <!-- ICON: top-down city map (Cidade Online) -->
-        <svg width="90" height="100" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- street grid -->
-          <line x1="30" y1="5" x2="30" y2="95" stroke="#1a1714" stroke-width="2"/>
-          <line x1="60" y1="5" x2="60" y2="95" stroke="#1a1714" stroke-width="2"/>
-          <line x1="5" y1="35" x2="85" y2="35" stroke="#1a1714" stroke-width="2"/>
-          <line x1="5" y1="65" x2="85" y2="65" stroke="#1a1714" stroke-width="2"/>
-          <!-- buildings (filled) -->
-          <rect x="7" y="7" width="20" height="25" fill="#1a1714"/>
-          <rect x="33" y="7" width="24" height="25" fill="#1a1714"/>
-          <rect x="63" y="7" width="20" height="25" fill="#1a1714"/>
-          <rect x="7" y="38" width="20" height="24" fill="#1a1714"/>
-          <!-- center block: outlined, surveillance eye -->
-          <rect x="33" y="38" width="24" height="24" stroke="#1a1714" stroke-width="1.5" fill="none"/>
-          <ellipse cx="45" cy="50" rx="6" ry="4" stroke="#1a1714" stroke-width="1.2" fill="none"/>
-          <circle cx="45" cy="50" r="2" fill="#1a1714"/>
-          <rect x="63" y="38" width="20" height="24" fill="#1a1714"/>
-          <rect x="7" y="68" width="20" height="24" fill="#1a1714"/>
-          <rect x="33" y="68" width="24" height="24" fill="#1a1714"/>
-          <rect x="63" y="68" width="20" height="24" fill="#1a1714"/>
-          <!-- dimension arrows -->
-          <line x1="5" y1="5" x2="5" y2="95" stroke="#1a1714" stroke-width="0.5" opacity="0.3"/>
-          <line x1="4" y1="5" x2="6" y2="5" stroke="#1a1714" stroke-width="0.5" opacity="0.3"/>
-          <line x1="4" y1="95" x2="6" y2="95" stroke="#1a1714" stroke-width="0.5" opacity="0.3"/>
-        </svg>
+      <!-- Jogo 1 -->
+      <div class="jogo-col">
+        <div class="jogo-top">
+          <div class="jogo-ghost-num">01</div>
+          <div class="jogo-icon-area">
+            <svg width="80" height="88" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="70" height="80" stroke="#1a1614" stroke-width="2" fill="none"/>
+              <line x1="10" y1="30" x2="80" y2="30" stroke="#1a1614" stroke-width="1.2"/>
+              <line x1="10" y1="50" x2="80" y2="50" stroke="#1a1614" stroke-width="1.2"/>
+              <line x1="10" y1="70" x2="80" y2="70" stroke="#1a1614" stroke-width="1.2"/>
+              <rect x="15" y="15" width="26" height="12" fill="#1a1614"/>
+              <rect x="47" y="15" width="26" height="12" fill="#1a1614"/>
+              <rect x="15" y="35" width="26" height="12" fill="#1a1614" opacity="0.4"/>
+              <rect x="47" y="35" width="26" height="12" stroke="#1a1614" stroke-width="1" fill="rgba(255,255,255,0.5)"/>
+              <text x="51" y="44" font-size="8" font-family="IBM Plex Mono" fill="#1a1614" opacity="0.7">IA?</text>
+              <rect x="15" y="55" width="26" height="12" fill="#1a1614"/>
+              <rect x="47" y="55" width="26" height="12" fill="#1a1614" opacity="0.4"/>
+              <rect x="15" y="75" width="58" height="8" stroke="#1a1614" stroke-width="1" fill="none"/>
+              <path d="M40,90 Q40,80 50,80" stroke="#1a1614" stroke-width="1" fill="none"/>
+              <line x1="40" y1="90" x2="50" y2="90" stroke="#1a1614" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="jogo-bottom">
+          <div class="jogo-kicker">Jogo 01 · 2025–2026</div>
+          <div class="jogo-title">IA, E Agora?</div>
+          <div class="jogo-desc">Edifício interativo com 5 salas temáticas sobre IA e produção científica. Alucinação, correlação vs. causalidade, falsificabilidade, viés, autorrevisão. Guia filosófico de 17p — Popper, Searle, Haraway, Deleuze.</div>
+          <div class="jogo-tags">
+            <span class="jt jt-n">metodologia científica</span>
+            <span class="jt jt-n">IA</span>
+          </div>
+          <a href="https://cintiavtrno.github.io/eagoraIA/" target="_blank" class="jogo-btn">↗ jogar agora</a>
+        </div>
       </div>
-      <div class="jogo-body">
-        <div class="jogo-num">jogo 02 · 2024–2026</div>
-        <div class="jogo-title">Cidade Online</div>
-        <p class="jogo-desc">Simulador de impacto sistêmico sobre vigilância urbana, IA e direitos digitais em Salvador. 4 personagens, 3 variáveis sistêmicas, 5 arquétipos de cidade. Fundamentado em dados reais (LGPD, CESeC/LAPIN). Guia de mediação de 24 páginas.</p>
-        <div class="jogo-tags"><span class="jt jt-r">vigilância</span><span class="jt jt-r">direitos digitais</span></div>
-        <a href="https://cintiavtrno.github.io/cidadesinteligentesojogo/" target="_blank" class="jogo-btn">↗ jogar agora</a>
+
+      <!-- Jogo 2 -->
+      <div class="jogo-col">
+        <div class="jogo-top">
+          <div class="jogo-ghost-num">02</div>
+          <div class="jogo-icon-area">
+            <svg width="80" height="88" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="30" y1="5" x2="30" y2="95" stroke="#1a1614" stroke-width="2"/>
+              <line x1="60" y1="5" x2="60" y2="95" stroke="#1a1614" stroke-width="2"/>
+              <line x1="5" y1="35" x2="85" y2="35" stroke="#1a1614" stroke-width="2"/>
+              <line x1="5" y1="65" x2="85" y2="65" stroke="#1a1614" stroke-width="2"/>
+              <rect x="7" y="7" width="20" height="25" fill="#1a1614"/>
+              <rect x="33" y="7" width="24" height="25" fill="#1a1614"/>
+              <rect x="63" y="7" width="20" height="25" fill="#1a1614"/>
+              <rect x="7" y="38" width="20" height="24" fill="#1a1614"/>
+              <rect x="33" y="38" width="24" height="24" stroke="#1a1614" stroke-width="1.5" fill="rgba(255,255,255,0.4)"/>
+              <ellipse cx="45" cy="50" rx="6" ry="4" stroke="#1a1614" stroke-width="1.2" fill="none"/>
+              <circle cx="45" cy="50" r="2" fill="#1a1614"/>
+              <rect x="63" y="38" width="20" height="24" fill="#1a1614"/>
+              <rect x="7" y="68" width="20" height="24" fill="#1a1614"/>
+              <rect x="33" y="68" width="24" height="24" fill="#1a1614"/>
+              <rect x="63" y="68" width="20" height="24" fill="#1a1614"/>
+            </svg>
+          </div>
+        </div>
+        <div class="jogo-bottom">
+          <div class="jogo-kicker">Jogo 02 · 2024–2026</div>
+          <div class="jogo-title">Cidade Online</div>
+          <div class="jogo-desc">Simulador de impacto sistêmico sobre vigilância urbana, IA e direitos digitais em Salvador. 4 personagens, 3 variáveis sistêmicas, 5 arquétipos de cidade. Guia de mediação de 24 páginas.</div>
+          <div class="jogo-tags">
+            <span class="jt jt-r">vigilância</span>
+            <span class="jt jt-r">direitos digitais</span>
+          </div>
+          <a href="https://cintiavtrno.github.io/cidadesinteligentesojogo/" target="_blank" class="jogo-btn">↗ jogar agora</a>
+        </div>
       </div>
+
+      <!-- Jogo 3 -->
+      <div class="jogo-col">
+        <div class="jogo-top">
+          <div class="jogo-ghost-num">03</div>
+          <div class="jogo-icon-area">
+            <svg width="80" height="88" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="58" width="70" height="5" fill="#1a1614"/>
+              <rect x="13" y="63" width="3" height="20" fill="#1a1614"/>
+              <rect x="74" y="63" width="3" height="20" fill="#1a1614"/>
+              <rect x="18" y="46" width="22" height="12" fill="none" stroke="#1a1614" stroke-width="1.2"/>
+              <rect x="21" y="42" width="22" height="12" fill="none" stroke="#1a1614" stroke-width="1.2"/>
+              <rect x="24" y="38" width="22" height="12" fill="rgba(255,255,255,0.6)" stroke="#1a1614" stroke-width="1.2"/>
+              <line x1="27" y1="43" x2="43" y2="43" stroke="#1a1614" stroke-width="0.8" opacity="0.4"/>
+              <line x1="27" y1="46" x2="40" y2="46" stroke="#1a1614" stroke-width="0.8" opacity="0.4"/>
+              <circle cx="65" cy="40" r="10" fill="none" stroke="#1a1614" stroke-width="1.8"/>
+              <line x1="73" y1="48" x2="80" y2="57" stroke="#1a1614" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="61" y="44" font-size="9" font-family="IBM Plex Mono" fill="#1a1614" opacity="0.6">?</text>
+              <circle cx="45" cy="18" r="7" fill="none" stroke="#1a1614" stroke-width="1.5"/>
+              <line x1="45" y1="25" x2="45" y2="42" stroke="#1a1614" stroke-width="1.5"/>
+              <line x1="45" y1="30" x2="34" y2="38" stroke="#1a1614" stroke-width="1.5"/>
+              <line x1="45" y1="30" x2="56" y2="35" stroke="#1a1614" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="jogo-bottom">
+          <div class="jogo-kicker">Jogo 03 · 2025–2026</div>
+          <div class="jogo-title">A Pesquisadora</div>
+          <div class="jogo-desc">Jogo narrativo de dilemas éticos sobre pesquisa acadêmica no Brasil. Financiamento, independência científica, impacto social e relação com populações estudadas.</div>
+          <div class="jogo-tags">
+            <span class="jt jt-g">ética</span>
+            <span class="jt jt-g">academia</span>
+            <span class="jt jt-g">dilemas</span>
+          </div>
+          <a href="https://cintiavtrno.github.io/apesquisadora/" target="_blank" class="jogo-btn">↗ jogar agora</a>
+        </div>
+      </div>
+
     </div>
-
-    <!-- Jogo 3 -->
-    <div class="jogo-card">
-      <div class="jogo-icon-wrap gp2">
-        <!-- ICON: figure at desk with magnifying glass (A Pesquisadora) -->
-        <svg width="90" height="100" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- desk surface -->
-          <rect x="10" y="58" width="70" height="5" fill="#1a1714"/>
-          <!-- desk legs -->
-          <rect x="13" y="63" width="3" height="20" fill="#1a1714"/>
-          <rect x="74" y="63" width="3" height="20" fill="#1a1714"/>
-          <!-- stacked papers on desk -->
-          <rect x="18" y="46" width="22" height="12" fill="none" stroke="#1a1714" stroke-width="1.2"/>
-          <rect x="21" y="42" width="22" height="12" fill="none" stroke="#1a1714" stroke-width="1.2"/>
-          <rect x="24" y="38" width="22" height="12" fill="var(--paper2)" stroke="#1a1714" stroke-width="1.2"/>
-          <!-- lines on top paper -->
-          <line x1="27" y1="43" x2="43" y2="43" stroke="#1a1714" stroke-width="0.8" opacity="0.4"/>
-          <line x1="27" y1="46" x2="40" y2="46" stroke="#1a1714" stroke-width="0.8" opacity="0.4"/>
-          <!-- magnifying glass -->
-          <circle cx="65" cy="40" r="10" fill="none" stroke="#1a1714" stroke-width="1.8"/>
-          <line x1="73" y1="48" x2="80" y2="57" stroke="#1a1714" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- question mark inside lens -->
-          <text x="61" y="44" font-size="9" font-family="IBM Plex Mono" fill="#1a1714" opacity="0.55">?</text>
-          <!-- figure (geometric, Ware-style) -->
-          <circle cx="45" cy="18" r="7" fill="none" stroke="#1a1714" stroke-width="1.5"/>
-          <line x1="45" y1="25" x2="45" y2="42" stroke="#1a1714" stroke-width="1.5"/>
-          <line x1="45" y1="30" x2="34" y2="38" stroke="#1a1714" stroke-width="1.5"/>
-          <line x1="45" y1="30" x2="56" y2="35" stroke="#1a1714" stroke-width="1.5"/>
-          <!-- annotation arrow -->
-          <line x1="56" y1="35" x2="62" y2="38" stroke="#1a1714" stroke-width="0.8" opacity="0.35" stroke-dasharray="2,2"/>
-        </svg>
-      </div>
-      <div class="jogo-body">
-        <div class="jogo-num">jogo 03 · 2025–2026</div>
-        <div class="jogo-title">A Pesquisadora</div>
-        <p class="jogo-desc">Jogo narrativo de dilemas éticos sobre pesquisa acadêmica no Brasil. Dilemas de financiamento, independência científica, impacto social e relação com populações estudadas. Para quem quer entender o que está em jogo quando se faz ciência.</p>
-        <div class="jogo-tags"><span class="jt jt-g">ética</span><span class="jt jt-g">academia</span><span class="jt jt-g">dilemas</span></div>
-        <a href="https://cintiavtrno.github.io/apesquisadora/" target="_blank" class="jogo-btn">↗ jogar agora</a>
-      </div>
-    </div>
-
   </div><!-- /jogos -->
 
   <!-- PUBLICAÇÕES -->
-  <div class="rm-pubs gp">
-    <div class="wl-row">
-      <div class="wl-num">03</div>
-      <div class="wl-title">Produção Acadêmica</div>
-      <div class="wl-note">artigos · capítulos</div>
+  <div class="rm-pubs" id="pubs">
+    <div class="sec-hd sec-rose">
+      <div class="sec-hd-num">3</div>
+      <div class="sec-hd-body">
+        <div class="sec-t1">Produção Acadêmica</div>
+        <div class="sec-t2">artigos · capítulos de livro · revisados por pares</div>
+      </div>
     </div>
 
     <div class="pub-row">
@@ -776,9 +1057,7 @@ body{
         <div class="pub-t">Plataformização da Educação e Práxis Docente</div>
         <div class="pub-m">Colloquium Humanarum · v.22, n.1 · ISSN 1809-8207 · com L.R.G. Alves</div>
       </div>
-      <div class="pub-act">
-        <a href="https://journal.unoeste.br/index.php/ch/article/view/5213" target="_blank" class="pub-link">↗ ler</a>
-      </div>
+      <div class="pub-act"><a href="https://journal.unoeste.br/index.php/ch/article/view/5213" target="_blank" class="pub-link">↗ ler</a></div>
     </div>
 
     <div class="pub-row">
@@ -787,9 +1066,7 @@ body{
         <div class="pub-t">Universidade e Pandemia: estados de plataformização na UFBA</div>
         <div class="pub-m">Capítulo · Tecnologias e Práticas Educativas no ERE · p.17–43 · com L.R.G. Alves</div>
       </div>
-      <div class="pub-act">
-        <a href="https://www.editoratiradentes.com.br/destaques/educacao-e-inteligencia-artificial-2/" target="_blank" class="pub-link">↗ ler</a>
-      </div>
+      <div class="pub-act"><a href="https://www.editoratiradentes.com.br/destaques/educacao-e-inteligencia-artificial-2/" target="_blank" class="pub-link">↗ ler</a></div>
     </div>
 
     <div class="pub-row">
@@ -798,9 +1075,7 @@ body{
         <div class="pub-t">Apropriações e usos do ChatGPT e plataformização da educação</div>
         <div class="pub-m">Capítulo · Inteligência Artificial e Educação · EDUFBA/UEFS</div>
       </div>
-      <div class="pub-act">
-        <a href="https://repositorio.ufba.br/bitstream/ri/38646/1/Intelig%C3%AAncia%20artificial%20e%20educa%C3%A7%C3%A3o-repositorio.pdf" target="_blank" class="pub-link">↗ ler</a>
-      </div>
+      <div class="pub-act"><a href="https://repositorio.ufba.br/bitstream/ri/38646/1/Intelig%C3%AAncia%20artificial%20e%20educa%C3%A7%C3%A3o-repositorio.pdf" target="_blank" class="pub-link">↗ ler</a></div>
     </div>
 
     <div class="pub-row">
@@ -809,63 +1084,77 @@ body{
         <div class="pub-t">Apropriações e usos das plataformas digitais de ensino pelos docentes no Brasil</div>
         <div class="pub-m">Cenas Educacionais · v.6 · com A.T.R. Oliveira e L.R.G. Alves</div>
       </div>
-      <div class="pub-act">
-        <a href="https://revistas.uneb.br/index.php/cenaseducacionais/article/view/16483" target="_blank" class="pub-link">↗ ler</a>
-      </div>
+      <div class="pub-act"><a href="https://revistas.uneb.br/index.php/cenaseducacionais/article/view/16483" target="_blank" class="pub-link">↗ ler</a></div>
     </div>
 
   </div><!-- /pubs -->
 
   <!-- CONTEÚDO -->
-  <div class="rm-conteudo gp2">
-    <div class="wl-row" style="position:static;">
-      <div class="wl-num">04</div>
-      <div class="wl-title">Pesquisa de Conteúdo</div>
-    </div>
-    <div class="cnt-body">
-      <p>Pesquisadora e roteirista para Camilla Apresentação (@pretaletrada), comunicadora popular e advogada criminalista com 506 mil seguidores.</p>
-      <p>Parceiros: Spotify (trajetórias artísticas no trap, funk e sertanejo), Audible (<em>Apartheid Tropical</em> — segregação racial no Brasil pós-abolição), 30eBR (BK', Planet Hemp, Projeto Dominguinho com João Gomes, Jota.pê e Mestrinho).</p>
-    </div>
-    <div class="cnt-stats">
-      <div class="cnt-stat">
-        <div class="cnt-n">14,8M</div>
-        <div class="cnt-l">visualizações</div>
-      </div>
-      <div class="cnt-stat">
-        <div class="cnt-n">506k</div>
-        <div class="cnt-l">seguidores</div>
-      </div>
-      <div class="cnt-stat" style="grid-column:1/-1;">
-        <div class="cnt-n" style="font-size:13px;color:var(--navy);">Spotify · Audible · 30eBR</div>
-        <div class="cnt-l">parceiros de pesquisa</div>
+  <div class="rm-conteudo" id="conteudo">
+    <div class="sec-hd sec-yellow">
+      <div class="sec-hd-num">4</div>
+      <div class="sec-hd-body">
+        <div class="sec-t1">Pesquisa de Conteúdo</div>
+        <div class="sec-t2">roteiro · comunicação popular</div>
       </div>
     </div>
-    <a href="https://www.instagram.com/pretaletrada/" target="_blank" class="cnt-link">↗ @pretaletrada</a>
-  </div><!-- /conteudo -->
-
-  <!-- FOOTER / CONTACT -->
-  <div class="rm-footer">
-    <div class="ft-main">
-      <div class="ft-label">contato · saída</div>
-      <div class="ft-title">Vamos trabalhar juntos</div>
-      <div class="ft-sub">pesquisa · conteúdo · divulgação científica · jogos · roteiro</div>
+    <div class="cnt-inner">
+      <div class="cnt-brand">
+        <div class="cnt-brand-handle">@pretaletrada</div>
+        <div class="cnt-brand-sub">Pesquisadora &amp; Roteirista · 506k seguidores</div>
+      </div>
+      <div class="cnt-desc">Pesquisadora e roteirista para Camilla Apresentação (@pretaletrada), comunicadora popular e advogada criminalista com 506 mil seguidores.</div>
+      <div class="cnt-parceiros">
+        <div class="cnt-parceiro"><strong>Spotify</strong> — trap, funk e sertanejo</div>
+        <div class="cnt-parceiro"><strong>Audible</strong> — Apartheid Tropical</div>
+        <div class="cnt-parceiro"><strong>30eBR</strong> — BK', Planet Hemp, Jota.pê</div>
+      </div>
+      <div class="cnt-stats">
+        <div class="cnt-stat">
+          <div class="cnt-n">14,8M</div>
+          <div class="cnt-l">visualizações</div>
+        </div>
+        <div class="cnt-stat">
+          <div class="cnt-n">506k</div>
+          <div class="cnt-l">seguidores</div>
+        </div>
+        <div class="cnt-stat" style="grid-column:1/-1;">
+          <div class="cnt-n" style="font-size:12px;color:var(--sky-dark);">Spotify · Audible · 30eBR</div>
+          <div class="cnt-l">parceiros de pesquisa</div>
+        </div>
+      </div>
     </div>
-    <a href="mailto:cintiavtrnssa@gmail.com" class="ft-link">
-      <span>✉</span>e-mail
-    </a>
-    <a href="tel:+5571992505183" class="ft-link">
-      <span>☎</span>(71) 99250-5183
-    </a>
-    <a href="https://journal.unoeste.br/index.php/ch/article/view/5213" target="_blank" class="ft-link">
-      <span>↗</span>artigo
-    </a>
-    <a href="https://www.instagram.com/pretaletrada/" target="_blank" class="ft-link">
-      <span>↗</span>@pretaletrada
-    </a>
+    <a href="https://www.instagram.com/pretaletrada/" target="_blank" class="cnt-cta">↗ ver @pretaletrada</a>
   </div>
 
-</div><!-- /floorplan -->
-</div><!-- /drawing -->
+  <!-- FOOTER -->
+  <div class="rm-footer">
+    <div class="ft-top">
+      <div class="ft-main">
+        <div class="ft-label">contato · saída</div>
+        <div class="ft-title">Vamos trabalhar juntos</div>
+        <div class="ft-sub">pesquisa · conteúdo · divulgação científica · jogos · roteiro</div>
+      </div>
+      <a href="mailto:cintiavtrnssa@gmail.com" class="ft-link">
+        <span class="ft-link-icon">✉</span>e-mail
+      </a>
+      <a href="tel:+5571992505183" class="ft-link">
+        <span class="ft-link-icon">☎</span>(71) 99250-5183
+      </a>
+      <a href="https://journal.unoeste.br/index.php/ch/article/view/5213" target="_blank" class="ft-link">
+        <span class="ft-link-icon">↗</span>artigo
+      </a>
+      <a href="https://www.instagram.com/pretaletrada/" target="_blank" class="ft-link">
+        <span class="ft-link-icon">↗</span>@pretaletrada
+      </a>
+    </div>
+    <div class="ft-colophon">
+      <span>Portfólio nº CV-2026-01 · Salvador · Bahia · Brasil · UFBA · IFBA · Lab404 · CNPq</span>
+      <span>cintiavtrnssa@gmail.com · (71) 99250-5183</span>
+    </div>
+  </div>
 
+</div><!-- /plan -->
+</div><!-- /page -->
 </body>
 </html>
